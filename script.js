@@ -20,14 +20,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Simple form submission handler for the contact form
-    const form = document.getElementById('contact-form');
-    if (form) {
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            // Provide user feedback; in a real site you would send the data to a backend
-            alert('Thank you for your message! I will get back to you soon.');
-            form.reset();
-        });
-    }
+
+    const steps=['One place available','Alex confirmed · no seats left','Sam joins the waitlist','Alex cancelled · Sam automatically confirmed','Sam checked in · 1 actual visit'];
+    const actions=['Register Alex','Join as Sam','Cancel Alex’s place','Check in Sam','Start again'];
+    let step=0;
+    const button=document.querySelector('#pilot-step');
+    if(button)button.onclick=()=>{
+      step=(step+1)%steps.length;
+      document.querySelector('#pilot-status').textContent=steps[step];
+      button.textContent=actions[step];
+    };
+    const contact=document.querySelector('#pilot-contact');
+    if(contact)contact.onclick=()=>{
+      const message=document.querySelector('#message');
+      if(!message.value)message.value='I would like to arrange a Mitfunke demo for our campus. Our preferred dates are ';
+    };
+    const form=document.querySelector('#contact-form');
+    if(!form)return;
+    const inbox=form.dataset.inbox==='/demo-request';
+    const status=document.querySelector('#contact-status');
+    if(inbox){form.querySelector('button').textContent='Send enquiry'; status.textContent='Your message will be sent to the project inbox.';}
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const data=Object.fromEntries(new FormData(form));
+      if(inbox){
+        try {
+          const result=await fetch('/demo-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({campus:data.name,email:data.email,interest:data.message,source:'portfolio'})});
+          if(!result.ok||!(await result.json()).received)throw Error();
+          status.textContent='Enquiry received.';form.reset();
+        }catch{status.textContent='Delivery not confirmed. Please retry.'}
+      }else{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([data.name,'\n',data.email,'\n',data.message],{type:'text/plain'}));
+        a.download='enquiry.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+        status.textContent='Draft downloaded. Nothing has been sent.';
+      }
+    });
 });

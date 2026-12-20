@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Serhii Radkovskyi · Frontend Developer</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <!-- Main Stylesheet -->
@@ -14,7 +14,7 @@
 <body>
     <header>
         <nav>
-            <div class="logo">My&nbsp;Brand</div>
+            <div class="logo">Serhii Radkovskyi</div>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -26,8 +26,8 @@
         <div class="hero">
             <img src="assets/hero.png" alt="Hero Image">
             <div class="hero-text">
-                <h1>Hello, I'm Your Name</h1>
-                <p>Web Developer &amp; Aspiring Entrepreneur</p>
+                <h1>Hello, I'm Serhii Radkovskyi</h1>
+                <p>Frontend Developer · Campus software and creative tools</p>
             </div>
         </div>
     </header>
@@ -35,28 +35,22 @@
     <main>
         <section id="about">
             <h2>About&nbsp;Me</h2>
-            <p>I am a passionate web developer and aspiring entrepreneur building my personal brand. I enjoy creating dynamic and responsive web applications using modern technologies and best practices.</p>
-            <p>With a focus on user experience and clean design, I aim to deliver high-quality digital products that solve real-world problems.</p>
+            <p>I build tools for the moments when a spreadsheet stops being enough. My work spans student organisations, form editors and spatial planning.</p>
         </section>
 
         <section id="projects">
             <h2>Projects</h2>
+            <article id="mitfunke">
+              <h3>Mitfunke · Welcome Week</h3>
+              <p>One seat, two students. Try a short simulation of registration, a cancellation and attendance.</p>
+              <p id="pilot-status" role="status">One place available</p>
+              <button id="pilot-step" type="button">Register Alex</button>
+              <a href="#contact" id="pilot-contact">Request a campus demo</a>
+            </article>
             <div class="project-grid">
-                <div class="project-card">
-                    <img src="assets/project1.png" alt="Project Alpha">
-                    <h3>Project&nbsp;Alpha</h3>
-                    <p>A sample project demonstrating my ability to build modern websites using HTML, CSS and JavaScript.</p>
-                </div>
-                <div class="project-card">
-                    <img src="assets/project2.png" alt="Project Beta">
-                    <h3>Project&nbsp;Beta</h3>
-                    <p>An example of a data‑driven application with interactive charts and visualizations.</p>
-                </div>
-                <div class="project-card">
-                    <img src="assets/project3.png" alt="Project Gamma">
-                    <h3>Project&nbsp;Gamma</h3>
-                    <p>A mobile‑friendly web application with a responsive design and intuitive user interface.</p>
-                </div>
+              <article class="project-card"><h3>RoomTwin</h3><p>Measure a room, compare furniture layouts and print a scaled plan.</p></article>
+              <article class="project-card"><h3>Form Composer</h3><p>Build reusable forms, preserve published layouts and review submissions.</p></article>
+              <article class="project-card"><h3>Beatroom</h3><p>A local studio for arranging beats and recording vocals in the browser.</p></article>
             </div>
         </section>
 
@@ -64,6 +58,7 @@
 
         <section id="contact">
             <h2>Contact</h2>
+            <p id="contact-status" role="status">Download your enquiry or contact me on <a href="https://github.com/viator32">GitHub</a>.</p>
             <form id="contact-form">
                 <div class="form-group">
                     <label for="name">Name</label>
@@ -77,13 +72,13 @@
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-                <button type="submit">Send Message</button>
+                <button type="submit">Prepare enquiry</button>
             </form>
         </section>
     </main>
 
     <footer>
-        <p>&copy;&nbsp;2025&nbsp;Your&nbsp;Name. All rights reserved.</p>
+        <p>&copy;&nbsp;2025&nbsp;Serhii&nbsp;Radkovskyi. All rights reserved.</p>
     </footer>
 </body>
 </html>
